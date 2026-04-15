@@ -1,0 +1,138 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: zet-postgres
+    environment:
+      POSTGRES_USER: zet
+      POSTGRES_PASSWORD: zet
+      POSTGRES_DB: zet
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zet -d zet"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: zet-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: services/auth-service/Dockerfile
+    container_name: zet-auth-service
+    environment:
+      - DATABASE_URL=postgresql://zet:zet@postgres:5432/zet?schema=public
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=${JWT_SECRET}
+      - HMAC_SECRET=${HMAC_SECRET}
+      - PORT=3001
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    user: "node"
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: services/api-gateway/Dockerfile
+    container_name: zet-api-gateway
+    environment:
+      - DATABASE_URL=postgresql://zet:zet@postgres:5432/zet?schema=public
+      - REDIS_URL=redis://redis:6379
+      - AUTH_SERVICE_URL=http://auth-service:3001
+      - PORT=3000
+      - CANDIDATE_PORTAL_URL=http://candidate-portal:4001
+      - ASSESSMENT_ENGINE_URL=http://assessment-engine:4002
+      - EMPLOYER_DASHBOARD_URL=http://employer-dashboard:4003
+    ports:
+      - "3000:3000"
+    depends_on:
+      - auth-service
+      - redis
+    user: "node"
+
+  evaluation-worker:
+    build:
+      context: .
+      dockerfile: services/evaluation-worker/Dockerfile
+    container_name: zet-evaluation-worker
+    environment:
+      - DATABASE_URL=postgresql://zet:zet@postgres:5432/zet?schema=public
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    user: "node"
+
+  candidate-portal:
+    build:
+      context: .
+      dockerfile: apps/candidate-portal/Dockerfile
+    container_name: zet-candidate-portal
+    environment:
+      - API_GATEWAY_URL=http://api-gateway:3000
+      - PORT=4001
+    ports:
+      - "4001:4001"
+    depends_on:
+      - api-gateway
+    user: "node"
+
+  assessment-engine:
+    build:
+      context: .
+      dockerfile: apps/assessment-engine/Dockerfile
+    container_name: zet-assessment-engine
+    environment:
+      - DATABASE_URL=postgresql://zet:zet@postgres:5432/zet?schema=public
+      - REDIS_URL=redis://redis:6379
+      - API_GATEWAY_URL=http://api-gateway:3000
+      - HMAC_SECRET=${HMAC_SECRET}
+      - PORT=4002
+    ports:
+      - "4002:4002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      api-gateway:
+        condition: service_started
+    user: "node"
+
+  employer-dashboard:
+    build:
+      context: .
+      dockerfile: apps/employer-dashboard/Dockerfile
+    container_name: zet-employer-dashboard
+    environment:
+      - API_GATEWAY_URL=http://api-gateway:3000
+      - PORT=4003
+    ports:
+      - "4003:4003"
+    depends_on:
+      - api-gateway
+    user: "node"
+
+volumes:
+  postgres_data:

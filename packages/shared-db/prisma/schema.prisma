@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Candidate {
+  id            String        @id @default(uuid())
+  email         String        @unique
+  passwordHash  String
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  applications  Application[]
+
+  @@index([email])
+}
+
+model Application {
+  id          String            @id @default(uuid())
+  candidateId String
+  status      ApplicationStatus @default(APPLIED)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  candidate   Candidate         @relation(fields: [candidateId], references: [id])
+  responses   Response[]
+  scores      Score[]
+
+  @@index([candidateId, status])
+  @@index([status, createdAt])
+}
+
+model Question {
+  id                 String   @id @default(uuid())
+  text               String
+  options            String[]
+  correctOptionIndex Int
+  createdAt          DateTime @default(now())
+}
+
+model Response {
+  id               String           @id @default(uuid())
+  applicationId    String           @unique
+  candidateId      String
+  answersJson      Json
+  submittedAt      DateTime         @default(now())
+  evaluationStatus EvaluationStatus @default(PENDING)
+  application      Application      @relation(fields: [applicationId], references: [id])
+  score            Score?
+
+  @@index([candidateId])
+  @@index([evaluationStatus])
+}
+
+model Score {
+  id            String      @id @default(uuid())
+  responseId    String      @unique
+  applicationId String
+  candidateId   String
+  scorePercent  Float
+  evaluatedAt   DateTime    @default(now())
+  response      Response    @relation(fields: [responseId], references: [id])
+  application   Application @relation(fields: [applicationId], references: [id])
+
+  @@index([candidateId, evaluatedAt])
+}
+
+enum ApplicationStatus {
+  APPLIED
+  ATTEMPTED
+  EVALUATED
+}
+
+enum EvaluationStatus {
+  PENDING
+  QUEUED
+  COMPLETED
+  FAILED
+}
