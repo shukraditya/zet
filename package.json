@@ -12,10 +12,13 @@
     "db:generate": "pnpm --filter shared-db generate"
   },
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
     "@zet/eslint-config": "workspace:*",
+    "playwright": "^1.59.1",
     "prettier": "^3.2.5",
     "turbo": "^1.13.3",
-    "typescript": "^5.4.5"
+    "typescript": "^5.4.5",
+    "vitest": "^4.1.4"
   },
   "packageManager": "pnpm@8.15.0",
   "engines": {

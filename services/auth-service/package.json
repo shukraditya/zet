@@ -9,11 +9,11 @@
     "lint": "eslint src/**/*.ts"
   },
   "dependencies": {
-    "@fastify/cookie": "^9.3.1",
+    "@fastify/cookie": "^11.0.2",
     "@zet/shared-db": "workspace:*",
     "@zet/shared-types": "workspace:*",
     "bcrypt": "^5.1.1",
-    "fastify": "^4.27.0",
+    "fastify": "^5.7.2",
     "ioredis": "^5.4.1",
     "jsonwebtoken": "^9.0.2",
     "pino": "^9.1.0",
