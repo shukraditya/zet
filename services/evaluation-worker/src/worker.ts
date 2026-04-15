@@ -69,6 +69,11 @@ const worker = new Worker(
           where: { id: applicationId },
           data: { status: "EVALUATED" },
         });
+
+        await tx.response.update({
+          where: { id: responseId },
+          data: { evaluationStatus: "COMPLETED" },
+        });
       });
 
       // Publish real-time event
