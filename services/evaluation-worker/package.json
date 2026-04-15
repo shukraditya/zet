@@ -1,0 +1,24 @@
+{
+  "name": "@zet/evaluation-worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/worker.ts",
+    "build": "tsc",
+    "start": "node dist/worker.js",
+    "lint": "eslint src/**/*.ts"
+  },
+  "dependencies": {
+    "@zet/shared-db": "workspace:*",
+    "@zet/shared-types": "workspace:*",
+    "bullmq": "^5.7.8",
+    "ioredis": "^5.4.1",
+    "pino": "^9.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "@zet/eslint-config": "workspace:*",
+    "tsx": "^4.9.3",
+    "typescript": "^5.4.5"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@zet/api-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "lint": "eslint src/**/*.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^9.0.1",
+    "@fastify/http-proxy": "^9.5.0",
+    "@fastify/rate-limit": "^9.1.0",
+    "@zet/shared-db": "workspace:*",
+    "@zet/shared-types": "workspace:*",
+    "fastify": "^4.27.0",
+    "ioredis": "^5.4.1",
+    "pino": "^9.1.0",
+    "prom-client": "^15.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "@zet/eslint-config": "workspace:*",
+    "tsx": "^4.9.3",
+    "typescript": "^5.4.5"
+  }
+}

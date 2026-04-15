@@ -1,0 +1,24 @@
+{
+  "name": "zet",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "db:migrate": "pnpm --filter shared-db migrate",
+    "db:seed": "pnpm --filter shared-db seed",
+    "db:generate": "pnpm --filter shared-db generate"
+  },
+  "devDependencies": {
+    "@zet/eslint-config": "workspace:*",
+    "prettier": "^3.2.5",
+    "turbo": "^1.13.3",
+    "typescript": "^5.4.5"
+  },
+  "packageManager": "pnpm@8.15.0",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

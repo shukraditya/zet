@@ -1,0 +1,33 @@
+{
+  "name": "@zet/auth-service",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "lint": "eslint src/**/*.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^9.3.1",
+    "@zet/shared-db": "workspace:*",
+    "@zet/shared-types": "workspace:*",
+    "bcrypt": "^5.1.1",
+    "fastify": "^4.27.0",
+    "ioredis": "^5.4.1",
+    "jsonwebtoken": "^9.0.2",
+    "pino": "^9.1.0",
+    "prom-client": "^15.1.2",
+    "uuid": "^9.0.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/node": "^20.12.12",
+    "@types/uuid": "^9.0.8",
+    "@zet/eslint-config": "workspace:*",
+    "tsx": "^4.9.3",
+    "typescript": "^5.4.5"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@zet/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "eslint-server.js",
+    "eslint-next.js"
+  ],
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.8.0",
+    "@typescript-eslint/parser": "^7.8.0",
+    "eslint-config-next": "^14.2.3",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.34.1",
+    "typescript": "^5.4.5"
+  }
+}
