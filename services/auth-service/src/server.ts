@@ -31,7 +31,7 @@ async function main() {
     httpRequestDuration.observe(
       {
         method: request.method,
-        route: request.routerPath || "unknown",
+        route: request.routeOptions.url || "unknown",
         status_code: reply.statusCode.toString(),
       },
       duration
