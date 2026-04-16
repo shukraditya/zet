@@ -128,6 +128,7 @@ services:
       dockerfile: apps/employer-dashboard/Dockerfile
     container_name: zet-employer-dashboard
     environment:
+      - DATABASE_URL=postgresql://zet:zet@postgres:5432/zet?schema=public
       - API_GATEWAY_URL=http://api-gateway:3000
       - PORT=4003
     ports:
