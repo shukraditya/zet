@@ -91,6 +91,7 @@ services:
     container_name: zet-candidate-portal
     environment:
       - API_GATEWAY_URL=http://api-gateway:3000
+      - AUTH_SERVICE_URL=http://auth-service:3001
       - PORT=4001
     ports:
       - "4001:4001"
