@@ -14,7 +14,8 @@
     "@zet/shared-types": "workspace:*",
     "bullmq": "^5.7.8",
     "ioredis": "^5.4.1",
-    "pino": "^9.1.0"
+    "pino": "^9.1.0",
+    "prom-client": "^15.1.2"
   },
   "devDependencies": {
     "@types/node": "^20.12.12",

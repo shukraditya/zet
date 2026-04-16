@@ -3,6 +3,8 @@ import { prisma } from "@zet/shared-db";
 import { submitAssessmentSchema } from "@zet/shared-types";
 import { enqueueEvaluation } from "@/lib/queue";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(request: NextRequest) {
   const body = await request.json();
   const parsed = submitAssessmentSchema.safeParse(body);

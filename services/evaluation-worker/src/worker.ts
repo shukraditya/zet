@@ -1,5 +1,5 @@
 import { Worker, Queue } from "bullmq";
-import { prisma } from "@zet/shared-db";
+import { prisma, Prisma, Question } from "@zet/shared-db";
 import { redis, redisPub } from "./lib/redis.js";
 import {
   register as metricsRegister,
@@ -45,7 +45,7 @@ const worker = new Worker(
 
       let correctCount = 0;
       for (const answer of answers) {
-        const question = questions.find((q) => q.id === answer.questionId);
+        const question = questions.find((q: Question) => q.id === answer.questionId);
         if (question && question.correctOptionIndex === answer.selectedOptionIndex) {
           correctCount++;
         }
@@ -53,7 +53,7 @@ const worker = new Worker(
 
       const scorePercent = questions.length > 0 ? (correctCount / questions.length) * 100 : 0;
 
-      await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
         await tx.score.upsert({
           where: { responseId },
           update: {},

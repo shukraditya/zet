@@ -69,7 +69,7 @@ redisSub.on("message", (_channel, message) => {
       client.raw.write(data);
       sseMessagesCounter.inc();
     } catch (err) {
-      app.log.error("Failed to write to SSE client:", err);
+      app.log.error({ err }, "Failed to write to SSE client");
       clients.delete(client);
     }
   }

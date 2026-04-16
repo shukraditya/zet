@@ -2,14 +2,22 @@ import { Queue } from "bullmq";
 
 const redisUrl = process.env.REDIS_URL || "redis://localhost:6379";
 
-export const evaluationQueue = new Queue("evaluation", {
-  connection: {
-    url: redisUrl,
-  },
-});
+let evaluationQueue: Queue | null = null;
+
+function getQueue() {
+  if (!evaluationQueue) {
+    evaluationQueue = new Queue("evaluation", {
+      connection: {
+        url: redisUrl,
+      },
+    });
+  }
+  return evaluationQueue;
+}
 
 export async function enqueueEvaluation(responseId: string, applicationId: string) {
-  await evaluationQueue.add(
+  const queue = getQueue();
+  await queue.add(
     "evaluate",
     { responseId, applicationId },
     {

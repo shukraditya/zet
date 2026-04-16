@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@zet/shared-db";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const applications = await prisma.application.findMany({
     orderBy: { createdAt: "desc" },
@@ -16,7 +18,7 @@ export async function GET() {
     },
   });
 
-  const candidates = applications.map((app) => ({
+  const candidates = applications.map((app: typeof applications[number]) => ({
     id: app.candidate.id,
     email: app.candidate.email,
     applicationId: app.id,
@@ -27,9 +29,9 @@ export async function GET() {
   }));
 
   const counts = {
-    applied: applications.filter((a) => a.status === "APPLIED").length,
-    attempted: applications.filter((a) => a.status === "ATTEMPTED").length,
-    evaluated: applications.filter((a) => a.status === "EVALUATED").length,
+    applied: applications.filter((a: typeof applications[number]) => a.status === "APPLIED").length,
+    attempted: applications.filter((a: typeof applications[number]) => a.status === "ATTEMPTED").length,
+    evaluated: applications.filter((a: typeof applications[number]) => a.status === "EVALUATED").length,
   };
 
   return NextResponse.json({ candidates, counts });
