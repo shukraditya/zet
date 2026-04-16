@@ -76,8 +76,13 @@ redisSub.on("message", (_channel, message) => {
 });
 
 app.get("/api/sse", async (request, reply) => {
+  const origin = request.headers.origin || "";
+  const allowedOrigins = ["http://localhost:4001", "http://localhost:4002", "http://localhost:4003"];
+  const corsOrigin = allowedOrigins.includes(origin) ? origin : "";
+
   reply.hijack();
   reply.raw.writeHead(200, {
+    ...(corsOrigin ? { "Access-Control-Allow-Origin": corsOrigin, "Access-Control-Allow-Credentials": "true" } : {}),
     "Content-Type": "text/event-stream",
     "Cache-Control": "no-cache",
     Connection: "keep-alive",
