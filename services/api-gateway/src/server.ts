@@ -76,6 +76,7 @@ redisSub.on("message", (_channel, message) => {
 });
 
 app.get("/api/sse", async (request, reply) => {
+  reply.hijack();
   reply.raw.writeHead(200, {
     "Content-Type": "text/event-stream",
     "Cache-Control": "no-cache",
@@ -86,9 +87,13 @@ app.get("/api/sse", async (request, reply) => {
   clients.add(reply);
   sseConnectionsCounter.inc();
 
-  request.raw.on("close", () => {
+  const cleanup = () => {
     clients.delete(reply);
-  });
+  };
+
+  request.raw.on("close", cleanup);
+  request.socket.on("end", cleanup);
+  request.socket.on("error", cleanup);
 });
 
 // --- Candidates API ---
