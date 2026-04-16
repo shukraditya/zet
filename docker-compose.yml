@@ -108,6 +108,7 @@ services:
       - DATABASE_URL=postgresql://zet:zet@postgres:5432/zet?schema=public
       - REDIS_URL=redis://redis:6379
       - API_GATEWAY_URL=http://api-gateway:3000
+      - AUTH_SERVICE_URL=http://auth-service:3001
       - HMAC_SECRET=${HMAC_SECRET}
       - PORT=4002
     ports:
