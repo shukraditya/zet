@@ -181,6 +181,29 @@ async function main() {
     return reply.send({ valid: true, candidateId: payload.sub, sessionId: payload.sid });
   });
 
+  app.get("/applications", async (request, reply) => {
+    const sessionCookie = request.cookies.session;
+    if (!sessionCookie) {
+      return reply.status(401).send({ error: "Unauthorized" });
+    }
+
+    let payload: jwt.JwtPayload;
+    try {
+      payload = jwt.verify(sessionCookie, JWT_SECRET) as jwt.JwtPayload;
+    } catch {
+      return reply.status(401).send({ error: "Invalid session" });
+    }
+
+    const candidateId = payload.sub;
+    const applications = await prisma.application.findMany({
+      where: { candidateId },
+      orderBy: { createdAt: "desc" },
+      select: { id: true, status: true, createdAt: true },
+    });
+
+    return reply.send({ applications });
+  });
+
   app.get("/metrics", async (_request, reply) => {
     const metrics = await metricsRegister.metrics();
     return reply.header("Content-Type", metricsRegister.contentType).send(metrics);
