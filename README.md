@@ -1,6 +1,9 @@
 # Zetheta
 
-Distributed candidate evaluation platform. Three Next.js frontend apps, two Fastify services, one BullMQ worker, PostgreSQL, and Redis.
+[![CI](https://github.com/shukraditya/zet/actions/workflows/ci.yml/badge.svg)](https://github.com/shukraditya/zet/actions/workflows/ci.yml)
+[![CD](https://github.com/shukraditya/zet/actions/workflows/deploy.yml/badge.svg)](https://github.com/shukraditya/zet/actions/workflows/deploy.yml)
+
+Distributed candidate evaluation platform. Three Next.js frontend apps, three Fastify services, one BullMQ worker, PostgreSQL, and Redis.
 
 ## Architecture
 
@@ -60,6 +63,35 @@ Then:
 - Employer Dashboard: http://localhost:4003
 
 Seeded candidate: `candidate@zet.com` / `password123`
+
+## CI/CD
+
+Two GitHub Actions workflows run on every push to `main`/`master`:
+
+| Workflow | Trigger | What it does |
+|----------|---------|--------------|
+| [`ci.yml`](.github/workflows/ci.yml) | Push / PR to `main` | Install deps, lint, build, test |
+| [`deploy.yml`](.github/workflows/deploy.yml) | Push to `main` | Build Docker images, push to GHCR, deploy to VPS |
+
+### Deployment
+
+Images are built and pushed to GitHub Container Registry (GHCR) automatically:
+
+```
+ghcr.io/shukraditya/zet-api-gateway:latest
+ghcr.io/shukraditya/zet-auth-service:latest
+ghcr.io/shukraditya/zet-evaluation-worker:latest
+ghcr.io/shukraditya/zet-candidate-portal:latest
+ghcr.io/shukraditya/zet-assessment-engine:latest
+ghcr.io/shukraditya/zet-employer-dashboard:latest
+```
+
+To deploy to a VPS, add these repository secrets in GitHub:
+- `SSH_HOST` — your server IP or domain
+- `SSH_USER` — SSH username
+- `SSH_PRIVATE_KEY` — private key for the server
+
+The VPS should have Docker and Docker Compose installed, and the repo cloned at `~/zet`.
 
 ## Tests
 

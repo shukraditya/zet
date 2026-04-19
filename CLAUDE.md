@@ -38,6 +38,13 @@
 |docs/=plan.md,schema.md,api-design.md,token-design.md,pipeline-design.md,deployment.md,retrospective.md
 |security-audit=npm-audit+document-findings|tests=document-how-to-run
 
+[CI/CD-PATTERNS]|ci=build-test-lint-on-every-PR-push-to-main|workflow-file=.github/workflows/ci.yml
+|cd=build-push-Docker-images-to-GHCR-on-push-to-main|workflow-file=.github/workflows/deploy.yml
+|image-naming=ghcr.io/<owner>/zet-<service>:latest+sha-<short>
+|deploy-step=optional-SSH-to-VPS+docker-compose-pull-up|secrets=SSH_HOST|SSH_USER|SSH_PRIVATE_KEY
+|gha-cache=pnpm-store+Docker-buildx-layer-caching
+
 [DEPLOYMENT]|local=docker-compose-up(single-command)
 |cloud-bonus=Vercel(apps)+Render(services)or-GCP-Cloud-Run
+|gha-deploy=GHCR-image-push+optional-VPS-SSH-deploy
 |live-URL=must-be-in-README-if-deployed
